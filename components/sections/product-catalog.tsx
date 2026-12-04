@@ -3,6 +3,7 @@
 import Image from "@/components/ui/img";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { categories, products, type Category, type Product } from "@/content/site";
 import { ProductModal } from "./product-modal";
 import { cn } from "@/lib/utils";
@@ -24,11 +25,58 @@ export function ProductCatalog() {
     initial && (categories as readonly string[]).includes(initial) ? (initial as Category) : "All"
   );
   const [open, setOpen] = useState<Product | null>(null);
+  // True when the dialog was opened with the photo morph, so it skips its own slide-in.
+  const [morph, setMorph] = useState(false);
+  const lastFrame = useRef<HTMLElement | null>(null);
+
+  /**
+   * Runs a state change inside a View Transition where the browser supports it (Chrome, Edge,
+   * Safari 18+) and the visitor has not asked for reduced motion; otherwise it just runs.
+   */
+  function transition(update: () => void) {
+    if (!document.startViewTransition || reduceMotion()) {
+      update();
+      return null;
+    }
+    return document.startViewTransition(() => flushSync(update));
+  }
+
+  // Card photo grows into the dialog photo: both carry the name "product-photo", never at the same time.
+  function openProduct(p: Product, frame: HTMLElement | null) {
+    lastFrame.current = frame;
+    if (!frame || !document.startViewTransition || reduceMotion()) {
+      setMorph(false);
+      setOpen(p);
+      return;
+    }
+    frame.style.viewTransitionName = "product-photo";
+    transition(() => {
+      frame.style.viewTransitionName = "";
+      setMorph(true);
+      setOpen(p);
+    });
+  }
+
+  function closeProduct() {
+    const frame = lastFrame.current;
+    if (!morph || !frame || !document.contains(frame)) {
+      setOpen(null);
+      return;
+    }
+    const t = transition(() => {
+      setOpen(null);
+      frame.style.viewTransitionName = "product-photo";
+    });
+    const clear = () => (frame.style.viewTransitionName = "");
+    if (t) t.finished.finally(clear);
+    else clear();
+  }
 
   const list = useMemo(() => (filter === "All" ? products : products.filter((p) => p.category === filter)), [filter]);
 
   function choose(f: Filter, button?: HTMLElement) {
-    setFilter(f);
+    // Cards glide to their new places (each <li> has its own view-transition-name).
+    transition(() => setFilter(f));
     // On phones the filter row scrolls sideways: keep the chosen chip fully in view.
     button?.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "nearest", inline: "center" });
     const q = f === "All" ? "" : `?category=${encodeURIComponent(f)}`;
@@ -91,9 +139,13 @@ export function ProductCatalog() {
             const solo = list.length === 1;
             return (
             // Cards fade in as a filter brings them in (CSS: .fade-in).
-            <li key={p.slug} className={cn("fade-in", solo && "sm:col-span-2 lg:col-span-3")}>
+            <li
+              key={p.slug}
+              className={cn("fade-in", solo && "sm:col-span-2 lg:col-span-3")}
+              style={{ viewTransitionName: `card-${p.slug}` }}
+            >
               <article className={cn("group relative", solo && "grid items-center gap-8 lg:grid-cols-12 lg:gap-16")}>
-                <div className={cn("relative aspect-[4/5] overflow-hidden bg-cream", solo && "lg:col-span-7 lg:aspect-[7/6]")}>
+                <div data-photo="" data-lid="" className={cn("relative aspect-[4/5] overflow-hidden bg-cream", solo && "lg:col-span-7 lg:aspect-[7/6]")}>
                   <Image
                     src={p.images[0].src}
                     alt={p.images[0].alt}
@@ -108,7 +160,7 @@ export function ProductCatalog() {
                     {/* Stretched button: the whole card is clickable, the markup stays valid */}
                     <button
                       type="button"
-                      onClick={() => setOpen(p)}
+                      onClick={(e) => openProduct(p, e.currentTarget.closest("article")?.querySelector<HTMLElement>("[data-photo]") ?? null)}
                       aria-haspopup="dialog"
                       className="text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-cognac"
                     >
@@ -135,7 +187,7 @@ export function ProductCatalog() {
           })}
       </ul>
 
-      <ProductModal product={open} onClose={() => setOpen(null)} />
+      <ProductModal product={open} onClose={closeProduct} morph={morph} />
     </>
   );
 }

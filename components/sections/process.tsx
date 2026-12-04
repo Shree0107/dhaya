@@ -5,12 +5,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useScrollProgress } from "@/lib/use-scroll-progress";
 import { craftProcess as steps } from "@/content/site";
 import { Reveal, RevealLines } from "@/components/ui/reveal";
+import { StitchLine, setStitch } from "@/components/ui/stitch-line";
 import Link from "next/link";
 import { ArrowRight } from "@/components/ui/icons";
 
 function Intro({ className = "w-[88vw] shrink-0 pr-10 sm:w-[60vw] lg:w-[34vw]" }: { className?: string }) {
   return (
-    <div className={`flex flex-col justify-center ${className}`}>
+    <div className={`flex flex-col justify-center self-center ${className}`}>
       <RevealLines
         id="process-title"
         as="h2"
@@ -29,7 +30,7 @@ function Intro({ className = "w-[88vw] shrink-0 pr-10 sm:w-[60vw] lg:w-[34vw]" }
   );
 }
 
-function StepCard({ s, className = "shrink-0 w-[min(78vw,calc((100svh-var(--header-h)-15rem)*0.8))] sm:w-[min(46vw,calc((100svh-var(--header-h)-15rem)*0.8))] lg:w-[min(30vw,calc((100svh-var(--header-h)-15rem)*0.8))]" }: { s: (typeof steps)[number]; className?: string }) {
+function StepCard({ s, className = "shrink-0 w-[min(78vw,calc((100svh-var(--header-h)-20rem)*0.8))] sm:w-[min(46vw,calc((100svh-var(--header-h)-20rem)*0.8))] lg:w-[min(30vw,calc((100svh-var(--header-h)-20rem)*0.8))]" }: { s: (typeof steps)[number]; className?: string }) {
   return (
     <article className={`group ${className}`}>
       <div className="relative aspect-[4/5] overflow-hidden bg-night-2">
@@ -43,7 +44,8 @@ function StepCard({ s, className = "shrink-0 w-[min(78vw,calc((100svh-var(--head
         <span className="absolute top-5 left-5 font-serif text-6xl font-light text-ivory/90">{s.step}</span>
       </div>
       <div className="mt-6 border-t border-gold/40 pt-6">
-        <h3 className="h3">{s.title}</h3>
+        {/* Titles share one height (the tallest, set in Process), so descriptions line up across cards. */}
+        <h3 className="h3 text-balance">{s.title}</h3>
         <p className="mt-3 max-w-sm text-sm text-ivory-dim">{s.text}</p>
       </div>
     </article>
@@ -83,11 +85,30 @@ export function Process() {
     };
   }, []);
 
+  // Equal title heights: every card title takes the height of the tallest one, so the descriptions
+  // start on the same line whether or not a title wraps (re-measured when the cards resize).
+  useEffect(() => {
+    const root = sectionRef.current;
+    const first = root?.querySelector("article");
+    if (!root || !first) return;
+    const fit = () => {
+      const titles = [...root.querySelectorAll<HTMLElement>("article h3")];
+      titles.forEach((t) => (t.style.minHeight = ""));
+      const max = Math.max(...titles.map((t) => t.offsetHeight));
+      titles.forEach((t) => (t.style.minHeight = `${max}px`));
+    };
+    fit();
+    document.fonts?.ready.then(fit);
+    const ro = new ResizeObserver(fit);
+    ro.observe(first);
+    return () => ro.disconnect();
+  }, [reduce]);
+
   // Vertical scroll through the (tall) section moves the track sideways; written straight to the DOM.
   const onProgress = useCallback(
     (p: number) => {
       if (trackRef.current) trackRef.current.style.transform = `translate3d(${-p * distance}px,0,0)`;
-      if (barRef.current) barRef.current.style.transform = `scaleX(${p})`;
+      setStitch(barRef.current, p);
     },
     [distance]
   );
@@ -95,7 +116,7 @@ export function Process() {
 
   if (reduce) {
     return (
-      <section aria-labelledby="process-title" className="on-dark section-y bg-night text-ivory">
+      <section ref={sectionRef} aria-labelledby="process-title" className="on-dark section-y bg-night text-ivory">
         <div className="container-luxe grid gap-14 sm:grid-cols-2 lg:grid-cols-3">
           <Intro className="w-full" />
           {steps.map((s) => (
@@ -115,18 +136,19 @@ export function Process() {
       className="on-dark relative bg-night text-ivory"
       style={{ height: `calc(100svh + ${distance}px)` }}
     >
-      <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden pt-[var(--header-h)]">
-        <div ref={trackRef} className="flex w-max items-center will-change-transform gap-8 pr-[var(--gutter)] pl-[max(var(--gutter),calc((100vw-1400px)/2+var(--gutter)))] md:gap-12">
-          <Intro />
-          {steps.map((s) => (
-            <StepCard key={s.step} s={s} />
-          ))}
-        </div>
-        <div className="container-luxe absolute inset-x-0 bottom-8 flex items-center gap-6" aria-hidden>
-          <span className="eyebrow text-ivory-dim">Process</span>
-          <div className="relative h-px flex-1 bg-ivory/15">
-            <div ref={barRef} className="absolute inset-0 origin-left bg-gold transition-transform duration-300 ease-out [transform:scaleX(0)]" />
+      {/* The progress row is in normal flow (not absolute), so it can never sit on top of the step text. */}
+      <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden pt-[var(--header-h)]">
+        <div className="flex min-h-0 flex-1 items-center">
+          <div ref={trackRef} className="flex w-max items-start will-change-transform gap-8 pr-[var(--gutter)] pl-[max(var(--gutter),calc((100vw-1400px)/2+var(--gutter)))] md:gap-12">
+            <Intro />
+            {steps.map((s) => (
+              <StepCard key={s.step} s={s} />
+            ))}
           </div>
+        </div>
+        <div className="container-luxe flex shrink-0 items-center gap-6 pt-6 pb-8" aria-hidden>
+          <span className="eyebrow text-ivory-dim">Process</span>
+          <StitchLine ref={barRef} className="flex-1" track="bg-ivory/15" />
           <span className="eyebrow text-ivory-dim">0{steps.length}</span>
         </div>
       </div>

@@ -262,17 +262,130 @@ html[data-js] .world-map:not([data-shown]) .map-pin {
   }
 }
 
-/* Page transition (app/template.tsx): a 0.5s curtain lifts, the page fades up beneath it. */
-.page-curtain {
-  animation: curtain-lift 0.5s var(--ease-curtain) forwards;
-}
+/* Page transition (app/template.tsx): the new page fades up 12px. Quiet, 0.6s, not on first load. */
 .page-enter {
-  animation: hero-fade 0.7s var(--ease-luxe) 0.15s both;
+  animation: page-in 0.6s var(--ease-luxe) both;
 }
-@keyframes curtain-lift {
-  to {
-    transform: scaleY(0);
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
   }
+}
+
+/* ─── Motion: "the stitch and the reveal" ───────────────────────────────────────────────────
+ * Stitch: a saddle-stitch line (dashes) that sews itself in. Progress lives in --p (0..1), written
+ * by useScrollProgress (components/ui/stitch-line.tsx); clip-path reveals it, so dashes never stretch.
+ */
+@property --p {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+.stitch {
+  --p: 0;
+  color: var(--color-gold);
+}
+.stitch-x {
+  height: 2px;
+  background: repeating-linear-gradient(90deg, currentColor 0 8px, transparent 8px 14px);
+  clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0);
+}
+.stitch-y {
+  width: 2px;
+  background: repeating-linear-gradient(180deg, currentColor 0 8px, transparent 8px 14px);
+  clip-path: inset(0 0 calc((1 - var(--p)) * 100%) 0);
+}
+
+/* Lid reveal: an image frame opens upward from its bottom edge, like a bag flap, and the photo
+ * settles from 1.06 to 1. Marked [data-lid]; RevealObserver adds [data-shown]. Without JS: visible. */
+html[data-js] [data-lid] {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1.2s var(--ease-curtain);
+  transition-delay: calc(var(--reveal-delay, 0s) + var(--stagger-i, 0) * 0.08s);
+}
+html[data-js] [data-lid]:not([data-shown]) {
+  clip-path: inset(100% 0 0 0);
+}
+html[data-js] [data-lid] img {
+  transition: transform 1.6s var(--ease-luxe), scale 1.6s var(--ease-luxe), opacity 0.8s var(--ease-luxe);
+}
+html[data-js] [data-lid]:not([data-shown]) img {
+  scale: 1.06;
+}
+
+/* Hero: the photograph settles (slow zoom-out) once the intro has lifted. */
+.hero-media img {
+  animation: hero-settle 2.6s var(--ease-luxe) var(--intro-delay) both;
+}
+@keyframes hero-settle {
+  from {
+    scale: 1.08;
+  }
+}
+
+/* Scroll-linked effects: only where the browser supports scroll timelines; elsewhere the page is
+ * simply static. Never on phones (parallax) and never under reduced motion. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Hero: as you scroll away, the full-bleed photo draws in to a frame and the copy fades. */
+    .hero-scroll {
+      view-timeline-name: --hero;
+    }
+    .hero-media {
+      animation: hero-frame linear both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 70%;
+    }
+    .hero-copy {
+      animation: hero-copy-out linear both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 45%;
+    }
+    @keyframes hero-frame {
+      to {
+        clip-path: inset(0 4% 8% 4%);
+      }
+    }
+    @keyframes hero-copy-out {
+      to {
+        opacity: 0;
+        translate: 0 -24px;
+      }
+    }
+  }
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    /* Parallax: the photo drifts a few percent inside its frame as the frame crosses the screen. */
+    .parallax img {
+      scale: 1.1;
+      animation: parallax linear both;
+      animation-timeline: view();
+    }
+    @keyframes parallax {
+      from {
+        translate: 0 -4%;
+      }
+      to {
+        translate: 0 4%;
+      }
+    }
+  }
+}
+
+/* View Transitions (components/sections/product-catalog.tsx): cards glide when the filter changes,
+ * and the card photo grows into the product dialog. Unsupported browsers and reduced motion: instant. */
+::view-transition-group(*) {
+  animation-duration: 0.6s;
+  animation-timing-function: var(--ease-luxe);
+}
+::view-transition-group(product-photo) {
+  animation-duration: 0.75s;
+}
+::view-transition-old(product-photo),
+::view-transition-new(product-photo) {
+  height: 100%;
+  object-fit: cover;
+  overflow: clip;
 }
 
 /* Mobile menu (components/layout/header.tsx): a curtain that drops, then the links rise in. */
@@ -388,7 +501,6 @@ html[data-intro-seen] [data-preloader] {
 /*
  * Reduced motion: things that travel (marquee, image zoom, page curtain) stop; colour and opacity
  * changes stay, but quicker, so hover and focus feedback is still visible.
- * JS animations are handled by <MotionConfig reducedMotion="user">.
  */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -409,20 +521,25 @@ html[data-intro-seen] [data-preloader] {
   }
   .hero-line,
   .hero-fade,
-  .page-enter {
+  .page-enter,
+  .hero-media img {
     animation: none;
   }
-  .page-curtain {
-    display: none;
+  html[data-js] [data-lid],
+  html[data-js] [data-lid]:not([data-shown]) {
+    clip-path: none;
+  }
+  html[data-js] [data-lid]:not([data-shown]) img {
+    scale: none;
+  }
+  .stitch {
+    --p: 1 !important;
   }
   .drawer-in {
     animation-name: intro-fade;
   }
   .draw {
     animation: none;
-  }
-  .timeline-spine {
-    transform: none !important;
   }
   img {
     transition: none !important;

@@ -3,15 +3,29 @@
 import Image from "@/components/ui/img";
 import Link from "next/link";
 import * as Dialog from "@radix-ui/react-dialog";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Product } from "@/content/site";
 import { buttonVariants } from "@/components/ui/button";
 import { CloseIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
-export function ProductModal({ product, onClose }: { product: Product | null; onClose: () => void }) {
+export function ProductModal({
+  product,
+  onClose,
+  morph = false,
+}: {
+  product: Product | null;
+  onClose: () => void;
+  /** Opened with the card-photo morph (View Transition): skip the slide-in, the photo carries the motion. */
+  morph?: boolean;
+}) {
   const [active, setActive] = useState(0);
   useEffect(() => setActive(0), [product?.slug]);
+
+  // Swipe left/right on the main photo (touch and pen). The thumbnails are the keyboard alternative.
+  const swipeX = useRef<number | null>(null);
+  const count = product?.images.length ?? 0;
+  const step = (d: number) => setActive((i) => (i + d + count) % count);
 
   return (
     <Dialog.Root open={!!product} onOpenChange={(o) => !o && onClose()}>
@@ -21,7 +35,10 @@ export function ProductModal({ product, onClose }: { product: Product | null; on
             {/* Slides in from the right (CSS: .drawer-in); a plain fade under reduced motion. */}
             <Dialog.Content
               aria-describedby="product-desc"
-              className="drawer-in fixed inset-y-0 right-0 z-50 flex w-full max-w-5xl flex-col overflow-y-auto bg-ivory lg:flex-row lg:overflow-hidden"
+              className={cn(
+                !morph && "drawer-in",
+                "fixed inset-y-0 right-0 z-50 flex w-full max-w-5xl flex-col overflow-y-auto bg-ivory lg:flex-row lg:overflow-hidden"
+              )}
             >
                 {/* Phones/tablets: the close control stays pinned over the image while the panel scrolls. */}
                 <div className="sticky top-0 z-10 flex h-0 justify-end lg:hidden">
@@ -32,7 +49,20 @@ export function ProductModal({ product, onClose }: { product: Product | null; on
 
                 {/* Gallery */}
                 <div className="relative flex shrink-0 flex-col bg-cream lg:w-[55%]">
-                  <div className="relative aspect-[4/5] w-full lg:aspect-auto lg:flex-1">
+                  <div
+                    className="relative aspect-[4/5] w-full touch-pan-y lg:aspect-auto lg:flex-1"
+                    style={{ viewTransitionName: morph ? "product-photo" : undefined }}
+                    onPointerDown={(e) => {
+                      if (e.pointerType !== "mouse") swipeX.current = e.clientX;
+                    }}
+                    onPointerUp={(e) => {
+                      if (swipeX.current === null || count < 2) return;
+                      const dx = e.clientX - swipeX.current;
+                      swipeX.current = null;
+                      if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+                    }}
+                    onPointerCancel={() => (swipeX.current = null)}
+                  >
                     <div key={product.images[active]?.src} className="fade-in absolute inset-0">
                         <Image
                           src={product.images[active].src}

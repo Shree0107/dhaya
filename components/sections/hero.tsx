@@ -9,15 +9,16 @@ import { buttonVariants } from "@/components/ui/button";
  * - The section is at least one screen tall (min-h-[100svh]) but grows if its content needs more,
  *   so nothing can ever be pushed up under the fixed header.
  * - Content starts below the header (padding-top = --header-h + spacing).
- * - The photograph is still; only the title and copy animate in, in CSS (no JavaScript needed).
+ * - Motion (CSS only, globals.css "Motion"): the photo settles with a slow zoom-out after the intro;
+ *   on scroll the full-bleed photo draws in to a frame while the copy fades. Static under reduced motion.
  */
 export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="on-dark relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-night text-ivory"
+      className="hero-scroll on-dark relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ivory text-ivory"
     >
-      <div className="absolute inset-0 -z-10">
+      <div className="hero-media absolute inset-0 -z-10 overflow-hidden bg-night">
         <Image
           src={hero.image}
           alt={hero.imageAlt}
@@ -34,7 +35,7 @@ export function Hero() {
         <div aria-hidden className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-night/70 to-transparent" />
       </div>
 
-      <div className="container-luxe flex flex-1 flex-col justify-end pt-[calc(var(--header-h)+3rem)] pb-14 md:pb-20">
+      <div className="hero-copy container-luxe flex flex-1 flex-col justify-end pt-[calc(var(--header-h)+3rem)] pb-14 md:pb-20">
         <div className="max-w-4xl">
           <HeroTitle
             id="hero-title"

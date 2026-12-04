@@ -123,13 +123,13 @@ components:
 
 The site reads like a well-made house book from a leather workshop: wide paper margins, large light serif headings with one italic phrase, small tracked labels, thin gold rules and still photographs of hands, hides and finished goods. It persuades sourcing teams at fashion houses and private-label brands through calm and precision, not spectacle. Density is low: one idea per section, with plenty of space around it.
 
-Motion is slow and quiet. Headings and blocks fade up 14px once as they enter, page titles slide up from a mask, and a short curtain opens each new page. Nothing loops except the client-name marquee, which can be paused. Photographs never move. The ivory/cream background, the italic serif display lines and the logo marquee are the owner's choices and stay.
+Motion is slow, quiet and handbag-led ("the stitch and the reveal"): one main moving element per screen. Headings and blocks fade up 14px once as they enter, page titles slide up from a mask, and each new page fades up 12px. Photo frames open upward like a bag flap (lid reveal); progress and timelines are a gold saddle-stitch line that sews itself in; the hero photo settles with a slow zoom-out and, on scroll, draws in to a framed picture; framed photos drift a few percent (parallax, tablet and desktop only); on Products, cards glide when filtered and the card photo grows into the product panel (View Transitions). Nothing loops except the client-name marquee, which can be paused. No cursor effects, gradients or 3D. The ivory/cream background, the italic serif display lines and the logo marquee are the owner's choices and stay.
 
 **Key Characteristics:**
 - Ivory paper and night-brown sections in alternation; one accent (cognac on light, tan on dark).
 - Cormorant Garamond for display, with one italic line per heading; Manrope for everything else.
 - Sharp corners, 1px rules, no shadows, no glass, no gradients except photo scrims.
-- Still photography with a single local scrim; no parallax, no zoom beyond 2.5% on hover.
+- Photography with a single local scrim; parallax only inside frames (±4%), hover zoom no more than 2.5%.
 - Every placeholder stays visibly bracketed (`[CITY]`, `[CLIENT NAME]`) until real content arrives.
 
 ## Colors
@@ -244,12 +244,12 @@ Each line of the display heading slides up from its own mask (1.2s), the lead an
 - **Do** use `.container-luxe` and `.section-y` for every section, and a 4rem/5rem gap from intro to content.
 - **Do** keep touch targets at least 44px, focus rings visible (2px, offset 3px), and motion to opacity and short transforms.
 - **Do** keep placeholders bracketed and visible (`[CITY]`, `[CLIENT NAME]`) until the owner replaces them.
-- **Do** honour reduced motion: no travel, no marquee, no intro, no curtain; colour changes stay.
+- **Do** honour reduced motion: no travel, no marquee, no intro, no page fade, no parallax, frames shown open and stitch lines complete; colour changes stay.
 
 ### Don't:
 - **Don't** add shadows, glass blur, rounded corners or gradient fills.
 - **Don't** put grain, overlays or text effects over photographs; one scrim behind text is the limit.
-- **Don't** move photographs (no parallax, no hover zoom beyond 1.025, no image swaps on hover).
+- **Don't** add a second competing motion to a screen, move photos outside their frames, or zoom beyond 1.025 on hover. Hover image swaps are for collection tiles only.
 - **Don't** add decorative numbering (01–06) unless the sequence carries meaning, as the six process steps do.
 - **Don't** use stock photos showing third-party brand names or logos.
 - **Don't** add kicker labels above headings; the heading stands alone.

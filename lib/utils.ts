@@ -6,6 +6,6 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 /*
- * Motion tokens live in CSS (app/globals.css: --ease-luxe, --ease-curtain, and the reveal,
- * title, curtain and dialog rules). DESIGN.md documents them.
+ * Motion tokens live in CSS (app/globals.css: --ease-luxe, --ease-curtain, reveals, the stitch line,
+ * lid reveal, hero settle/scroll frame, parallax, view transitions). DESIGN.md documents them.
  */

@@ -77,8 +77,9 @@ export default function ContactPage() {
       </section>
 
       <section aria-label="Map" className="border-t border-parchment">
-        {/* Focus moves inside the cross-origin frame, so the visible ring is drawn on this wrapper. */}
-        <div className="relative focus-within:outline-2 focus-within:-outline-offset-4 focus-within:outline-cognac focus-within:outline-solid">
+        {/* Focus moves inside the cross-origin frame, so the visible ring is drawn on this wrapper.
+            The frame opens upward on reveal (data-lid). */}
+        <div data-lid="" className="relative focus-within:outline-2 focus-within:-outline-offset-4 focus-within:outline-cognac focus-within:outline-solid">
           <iframe
             title={`Map showing the location of ${company.name}`}
             src={`https://www.google.com/maps?q=${encodeURIComponent(company.mapQuery)}&output=embed`}

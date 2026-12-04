@@ -141,8 +141,10 @@ export const collections: {
   caption: string;
   image: string;
   alt: string;
+  /** Optional second photo, crossfaded in on hover (decorative). */
+  hoverImage?: string;
 }[] = [
-  { title: "Bags", caption: "Totes, satchels, messengers and travel", image: img("1598532163257-ae3c6b2524b6"), alt: "A structured brown leather handbag" },
+  { title: "Bags", caption: "Totes, satchels, messengers and travel", image: img("1598532163257-ae3c6b2524b6"), alt: "A woven cognac leather tote with a gold chain strap", hoverImage: img("1760624294582-5341f33f9fa4") },
   { title: "Wallets", caption: "Bifolds, card cases and travel wallets", image: img("1628483211662-9bcc692c46dc"), alt: "A tan leather wallet beside stitching tools on a workbench" },
   { title: "Belts", caption: "Dress, casual and fashion belts", image: img("1711443982852-b3df5c563448"), alt: "Two brown leather belts" },
   { title: "Jackets", caption: "Riders, field jackets and outerwear", image: img("1623854156816-4c4fc355ffc7"), alt: "A brown leather jacket hanging on a wooden hook" },

@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 /**
- * Marks [data-reveal] elements as [data-shown] when they scroll into view (once each).
+ * Marks [data-reveal] and [data-lid] elements as [data-shown] when they scroll into view (once each).
  * A MutationObserver picks up elements added later: new pages, filtered products, form states.
  */
 export function RevealObserver() {
@@ -18,7 +18,7 @@ export function RevealObserver() {
       },
       { rootMargin: "0px 0px -10% 0px" }
     );
-    const scan = () => document.querySelectorAll("[data-reveal]:not([data-shown])").forEach((el) => io.observe(el));
+    const scan = () => document.querySelectorAll("[data-reveal]:not([data-shown]), [data-lid]:not([data-shown])").forEach((el) => io.observe(el));
     scan();
     const mo = new MutationObserver(scan);
     mo.observe(document.body, { childList: true, subtree: true });

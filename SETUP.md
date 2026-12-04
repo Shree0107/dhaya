@@ -377,3 +377,31 @@ ivory/cream background and the client-name marquee stay, as requested.
 - **About** has a vision, mission and values section (`about.vision`, `about.mission`, `about.values`).
 - **Products**: every product card has a "Wholesale enquiry" link that opens the contact form with the product filled in.
 - Header: at 1024px the links sit to the right of the logo (centred from 1280px), so the logo stays on one line.
+
+### Handbag motion pass: "the stitch and the reveal"
+
+- **Fixed:** on the home Process section the progress line ran through the step text on short or wide screens. The
+  line now sits in its own row (not floating over the cards) and the photos leave room for longer captions. Checked
+  at 768, 1024, 1280, 1440, 1720 and 1920px wide.
+- **Stitch line** (`components/ui/stitch-line.tsx`): a gold saddle-stitch that sews itself in. Used for the home
+  Process progress, the About timeline and the Process page.
+- **Lid reveal** (`data-lid`): photo frames open upward like a bag flap as they scroll in. Collections, product
+  cards, About gallery, Process steps (phones/tablets) and the Contact map.
+- **Hero:** the photo settles with a slow zoom-out after the intro; on scroll it draws in to a framed picture and
+  the copy fades.
+- **Collections:** on hover the caption slides up and Bags crossfades to a second photo (`hoverImage` in
+  `content/site.ts`).
+- **Parallax:** framed photos (story section, closing band) drift a few percent; tablet and desktop only.
+- **Process page:** "anatomy of a bag". On desktop the photo stays pinned and changes with each stage, a stitch
+  line sews down beside the steps and each step number fills in once reached. Phones keep a simple list.
+- **Products:** cards glide to their new places when you change the filter, the card photo grows into the product
+  panel, and on phones you can swipe between a product's photos.
+- **Page change:** a quiet 0.6s fade-up replaces the dark curtain.
+- All of it is CSS plus a few lines of script (no animation library). Browsers without scroll timelines or View
+  Transitions (Firefox) get the static version. With reduced motion turned on, everything is shown still.
+- Lighthouse after the change: desktop 98–99 (home, products, process), accessibility 100. Mobile varies run to run
+  on this laptop (home 84–89, products 78–83, process 89); before this pass products was 78–84.
+- **Collections (home):** now an even grid (3 columns on desktop, 2 on tablet, 1 on phones). All tiles are the same
+  shape and each row lines up; the intro text starts on the same line as the third tile.
+- **Process steps (home):** the six cards now share one top line. Every photo, rule, title and description sits on
+  the same line, and titles share the height of the tallest, so a two-line title no longer pushes its card out of step.

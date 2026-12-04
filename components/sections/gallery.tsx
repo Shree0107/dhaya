@@ -35,7 +35,7 @@ export function Gallery() {
               aria-label={`Open image: ${g.caption}`}
               className="group block w-full text-left"
             >
-              <span className={cn("relative block overflow-hidden bg-cream", layout[i % layout.length].img)}>
+              <span data-lid="" className={cn("relative block overflow-hidden bg-cream", layout[i % layout.length].img)}>
                 <Image
                   src={g.src}
                   alt={g.alt}

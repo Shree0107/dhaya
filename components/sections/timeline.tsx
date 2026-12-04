@@ -5,22 +5,21 @@ import { useScrollProgress } from "@/lib/use-scroll-progress";
 import { about } from "@/content/site";
 import { Reveal } from "@/components/ui/reveal";
 import { cn } from "@/lib/utils";
+import { StitchLine, setStitch } from "@/components/ui/stitch-line";
 
-/** Vertical timeline whose gold spine draws itself as you scroll. */
+/** Vertical timeline whose spine is a gold thread that sews itself down as you scroll. */
 export function Timeline() {
   const ref = useRef<HTMLOListElement>(null);
   const spine = useRef<HTMLDivElement>(null);
   const onProgress = useCallback((p: number) => {
-    if (spine.current) spine.current.style.transform = `scaleY(${p})`;
+    setStitch(spine.current, p);
   }, []);
   // From the list's top at 75% of the viewport to its bottom at 60%. Under reduced motion CSS shows it full.
   useScrollProgress(ref, onProgress, { start: 0.75, end: 0.6 });
 
   return (
     <div className="relative">
-      <div aria-hidden className="absolute top-0 bottom-0 left-[7px] w-px bg-parchment md:left-1/2">
-        <div ref={spine} className="timeline-spine absolute inset-0 origin-top bg-gold [transform:scaleY(0)]" />
-      </div>
+      <StitchLine ref={spine} axis="y" track="bg-parchment" className="absolute top-0 bottom-0 left-[6.5px] md:left-[calc(50%-1px)]" />
       <ol ref={ref} className="relative">
         {about.timeline.map((item, i) => {
         const left = i % 2 === 0;

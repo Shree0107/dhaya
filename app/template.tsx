@@ -8,7 +8,7 @@ let hasMounted = false;
 
 /**
  * Route transition (CSS only, see globals.css "Page transition"): a template re-mounts on every
- * navigation, so each new page is uncovered by a short curtain and its content fades up.
+ * navigation, so each new page fades up quietly. Skipped under reduced motion (CSS).
  */
 export default function Template({ children }: { children: ReactNode }) {
   const [animateIn] = useState(() => typeof window !== "undefined" && hasMounted);
@@ -17,10 +17,5 @@ export default function Template({ children }: { children: ReactNode }) {
     hasMounted = true;
   }, []);
 
-  return (
-    <>
-      {animateIn && <div aria-hidden className="page-curtain pointer-events-none fixed inset-0 z-[45] origin-top bg-night" />}
-      <div className={animateIn ? "page-enter" : undefined}>{children}</div>
-    </>
-  );
+  return <div className={animateIn ? "page-enter" : undefined}>{children}</div>;
 }
