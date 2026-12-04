@@ -1,26 +1,436 @@
 @import "tailwindcss";
 
+@theme {
+  --color-ivory: #f6f1e9;
+  --color-cream: #ede4d6;
+  --color-parchment: #d9cbb5;
+  --color-espresso: #2a1d15;
+  --color-espresso-soft: #4a382b;
+  --color-muted: #6e5d4e;
+  --color-cognac: #91552b; /* 4.7:1 on cream, 5.3:1 on ivory (AA for small text) */
+  --color-tan: #c08a5b;
+  --color-gold: #b08d57;
+  --color-night: #17110d;
+  --color-night-2: #211812;
+  --color-ivory-dim: #b9a994;
+  --color-error: #8a2c1c; /* form errors only: 7.4:1 on ivory */
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-curtain: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Layout tokens: one gutter, one header height, used everywhere. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --gutter: 1.5rem; /* px-6  */
+  --header-h: 72px;
 }
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@media (min-width: 768px) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --gutter: 2.5rem; /* md:px-10 */
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 4rem; /* lg:px-16 */
+    --header-h: 88px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    overflow-x: clip;
+    background: var(--color-ivory);
+    color: var(--color-espresso);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.7;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-cognac);
+    color: var(--color-ivory);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-cognac);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-tan);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p,
+  li,
+  dd,
+  blockquote {
+    text-wrap: pretty;
+  }
+  /* Comfortable measure for running text unless a component sets its own. */
+  p {
+    max-width: 72ch;
+  }
+  img {
+    user-select: none;
+  }
+}
+
+@layer components {
+  /* The one container: max-w-[1400px] mx-auto px-6 md:px-10 lg:px-16 */
+  .container-luxe {
+    width: 100%;
+    max-width: 1400px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  /* Section spacing: py-24 md:py-32 */
+  .section-y {
+    padding-block: 6rem;
+  }
+  @media (min-width: 768px) {
+    .section-y {
+      padding-block: 8rem;
+    }
+  }
+  /* Hero / page-title size. The svh term keeps it inside short (laptop) viewports. */
+  .display {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: clamp(2.75rem, min(7vw, 11svh), 6rem);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+  }
+  .h1 {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: clamp(2.5rem, 5vw, 4.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+  }
+  .h2 {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: clamp(2.125rem, 3.8vw, 3.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  .h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    line-height: 1.15;
+  }
+  .lead {
+    font-size: clamp(1.125rem, 1.4vw, 1.3rem);
+    line-height: 1.6;
+    max-width: 60ch;
+  }
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+  /*
+   * Reveals (components/ui/reveal.tsx + reveal-observer.tsx). Hidden only when JS is running
+   * (html[data-js], set by the head script), so content never depends on JavaScript.
+   */
+  [data-reveal] {
+    transition:
+      opacity 0.9s var(--ease-luxe),
+      transform 0.9s var(--ease-luxe);
+    transition-delay: calc(var(--reveal-delay, 0s) + var(--stagger-i, 0) * 0.08s);
+  }
+  html[data-js] [data-reveal]:not([data-shown]) {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  [data-stagger] > :nth-child(2) {
+    --stagger-i: 1;
+  }
+  [data-stagger] > :nth-child(3) {
+    --stagger-i: 2;
+  }
+  [data-stagger] > :nth-child(4) {
+    --stagger-i: 3;
+  }
+  [data-stagger] > :nth-child(n + 5) {
+    --stagger-i: 4;
+  }
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.5s var(--ease-luxe);
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/*
+ * Below-the-fold sections skip style, layout and paint until they near the viewport.
+ * contain-intrinsic-size "auto" remembers each section's real height once rendered, so no jumps.
+ */
+main > div > section:not([aria-labelledby="process-title"]),
+body > footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1400px; /* phones: single-column sections run long */
+}
+@media (min-width: 768px) {
+  main > div > section:not([aria-labelledby="process-title"]),
+  body > footer {
+    contain-intrinsic-size: auto 950px;
+  }
+}
+
+/* Serif italics come from their own (non-preloaded) font file; see app/layout.tsx.
+   Unlayered, so it wins over the font-serif utility on the same element. */
+:is(.font-serif, .display, .h1, .h2, .h3) :is(.italic, em),
+.font-serif.italic {
+  font-family: var(--font-cormorant-italic), var(--font-cormorant), Georgia, serif;
+}
+
+/* Paper grain: a tiny tiled noise PNG (public/grain.png). It sits BEHIND all content, so it only
+   textures the ivory/cream page surface and never dirties photos, dialogs or text. */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.18;
+  background-image: url("/grain.png");
+  background-size: 96px 96px;
+}
+
+/* World map (components/sections/world-map-client.tsx): arcs draw in, then pins appear. */
+.map-arc {
+  stroke-dasharray: 1;
+  transition: stroke-dashoffset 1.6s var(--ease-luxe) calc(0.2s + var(--i) * 0.08s);
+}
+.map-pin {
+  transition: opacity 0.6s ease calc(0.6s + var(--i) * 0.08s);
+}
+html[data-js] .world-map:not([data-shown]) .map-arc {
+  stroke-dashoffset: 1;
+}
+html[data-js] .world-map:not([data-shown]) .map-pin {
+  opacity: 0;
+}
+.map-tip {
+  animation: intro-fade 0.25s ease both;
+}
+
+/* Dialogs and filtered cards (gallery, product dialog, catalogue): fade in on mount. */
+.fade-in {
+  animation: intro-fade 0.5s var(--ease-luxe) both;
+}
+/* Enquiry success mark: strokes draw themselves (pathLength="1" on the SVG shapes). */
+.draw {
+  stroke-dasharray: 1;
+  animation: draw 1.2s var(--ease-luxe) both;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+/* Product dialog: slides in from the right. */
+.drawer-in {
+  animation: drawer-in 0.7s var(--ease-curtain) both;
+}
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+/* Page transition (app/template.tsx): a 0.5s curtain lifts, the page fades up beneath it. */
+.page-curtain {
+  animation: curtain-lift 0.5s var(--ease-curtain) forwards;
+}
+.page-enter {
+  animation: hero-fade 0.7s var(--ease-luxe) 0.15s both;
+}
+@keyframes curtain-lift {
+  to {
+    transform: scaleY(0);
+  }
+}
+
+/* Mobile menu (components/layout/header.tsx): a curtain that drops, then the links rise in. */
+.mobile-menu {
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition:
+    clip-path 0.6s var(--ease-curtain),
+    visibility 0s linear 0.6s;
+}
+.mobile-menu[data-open] {
+  clip-path: inset(0 0 0 0);
+  visibility: visible;
+  transition:
+    clip-path 0.6s var(--ease-curtain),
+    visibility 0s;
+}
+.mobile-menu-item {
+  transform: translateY(100%);
+  transition: transform 0.7s var(--ease-luxe);
+}
+.mobile-menu[data-open] .mobile-menu-item {
+  transform: none;
+}
+
+/* Pages with their own WhatsApp button hide the floating one. */
+body:has([data-hide-floating]) [data-floating] {
+  display: none;
+}
+
+/*
+ * Intro (components/layout/preloader.tsx): first view per session only, pure CSS, ~1.7s.
+ * Mark and words rise in, then the curtain lifts. html[data-intro-seen] (set before first paint
+ * for returning visitors and for prefers-reduced-motion) removes it entirely.
+ */
+:root {
+  --intro-delay: 1.2s; /* when page titles start: as the curtain lifts */
+}
+html[data-intro-seen] {
+  --intro-delay: 0.1s;
+}
+html[data-intro-seen] [data-preloader] {
+  display: none;
+}
+.intro {
+  pointer-events: none;
+  animation: intro-lift 0.6s var(--ease-curtain) 1.1s forwards;
+}
+.intro-mark {
+  animation: intro-fade 0.8s var(--ease-luxe) both;
+}
+.intro-line {
+  animation: line-up 0.9s var(--ease-luxe) 0.15s both;
+}
+.intro-rule {
+  animation: rule-draw 1s var(--ease-curtain) 0.2s both;
+}
+/* Transform only, so the lift runs on the compositor; once lifted the curtain sits off-screen. */
+@keyframes intro-lift {
+  to {
+    transform: translateY(-101%);
+  }
+}
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rule-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes line-up {
+  from {
+    transform: translateY(110%);
+  }
+}
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* Page titles: each line slides up from its mask; copy below fades in after (components/ui/hero-title.tsx). */
+.hero-line {
+  animation: line-up 1.2s var(--ease-luxe) both;
+}
+.hero-fade {
+  animation: hero-fade 1s var(--ease-luxe) both;
+}
+
+/* Marquee */
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.marquee-track {
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+/* Pauses on hover, on keyboard focus inside it, and when the visitor presses Pause. */
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track,
+.marquee[data-paused] .marquee-track {
+  animation-play-state: paused;
+}
+
+/*
+ * Reduced motion: things that travel (marquee, image zoom, page curtain) stop; colour and opacity
+ * changes stay, but quicker, so hover and focus feedback is still visible.
+ * JS animations are handled by <MotionConfig reducedMotion="user">.
+ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .marquee-toggle {
+    display: none;
+  }
+  .intro {
+    display: none;
+  }
+  html[data-js] [data-reveal]:not([data-shown]),
+  .mobile-menu-item {
+    transform: none;
+  }
+  .hero-line,
+  .hero-fade,
+  .page-enter {
+    animation: none;
+  }
+  .page-curtain {
+    display: none;
+  }
+  .drawer-in {
+    animation-name: intro-fade;
+  }
+  .draw {
+    animation: none;
+  }
+  .timeline-spine {
+    transform: none !important;
+  }
+  img {
+    transition: none !important;
+    transform: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.15s !important;
+  }
 }

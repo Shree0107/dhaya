@@ -39,3 +39,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# keep the template
+!.env.example
+
+# layout check screenshots
+/screenshots
+
+.vercel
+
+# local Claude Code settings (machine-specific)
+.claude/settings.local.json

@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T18:30:00Z",
+  "title": "Design System: Sai Chithra Impex India",
+  "extensions": {
+    "colorMeta": {
+      "ivory": { "role": "neutral", "displayName": "Ivory Paper", "canonical": "#f6f1e9", "tonalRamp": ["#2b2722", "#4a443c", "#6b6358", "#8f8677", "#b3aa9a", "#d4ccbe", "#ebe5da", "#f6f1e9"] },
+      "cream": { "role": "neutral", "displayName": "Cream Board", "canonical": "#ede4d6", "tonalRamp": ["#2a251e", "#484035", "#6a5f50", "#8e816e", "#b2a48f", "#d1c4b0", "#e5dac9", "#f3ece1"] },
+      "parchment": { "role": "neutral", "displayName": "Parchment Rule", "canonical": "#d9cbb5" },
+      "espresso": { "role": "neutral", "displayName": "Espresso Ink", "canonical": "#2a1d15", "tonalRamp": ["#140d09", "#2a1d15", "#45342a", "#614d40", "#7f6a5b", "#a08b7c", "#c4b3a5", "#e7dcd2"] },
+      "espresso-soft": { "role": "neutral", "displayName": "Soft Espresso", "canonical": "#4a382b" },
+      "muted": { "role": "neutral", "displayName": "Workshop Taupe", "canonical": "#6e5d4e" },
+      "cognac": { "role": "primary", "displayName": "Cognac Leather", "canonical": "#91552b", "tonalRamp": ["#2b160a", "#4a2614", "#6b3a1d", "#91552b", "#b2734a", "#cc9873", "#e3c1a5", "#f5e6d9"] },
+      "tan": { "role": "secondary", "displayName": "Saddle Tan", "canonical": "#c08a5b" },
+      "gold": { "role": "secondary", "displayName": "Thread Gold", "canonical": "#b08d57" },
+      "night": { "role": "neutral", "displayName": "Night Hide", "canonical": "#17110d" },
+      "night-2": { "role": "neutral", "displayName": "Night Hide Raised", "canonical": "#211812" },
+      "ivory-dim": { "role": "neutral", "displayName": "Dim Ivory", "canonical": "#b9a994" },
+      "error": { "role": "error", "displayName": "Oxblood Error", "canonical": "#8a2c1c" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Page titles in heroes and the closing call to action; one italic line." },
+      "headline": { "displayName": "Headline", "purpose": "Section headings." },
+      "title": { "displayName": "Title", "purpose": "Form and dialog headings." },
+      "subtitle": { "displayName": "Subtitle", "purpose": "Card, step and certification headings." },
+      "lead": { "displayName": "Lead", "purpose": "Paragraph under a page title; max 60ch." },
+      "body": { "displayName": "Body", "purpose": "Running text; max 72ch." },
+      "label": { "displayName": "Label", "purpose": "Navigation, buttons, field labels and small section labels." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-luxe", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Every reveal, entrance and hover." },
+      { "name": "ease-curtain", "value": "cubic-bezier(0.65, 0, 0.35, 1)", "purpose": "Intro lift, page curtain, mobile menu." },
+      { "name": "reveal", "value": "900ms, 14px rise, 80ms stagger", "purpose": "Scroll reveals (once)." },
+      { "name": "title-line", "value": "1200ms", "purpose": "Page title lines sliding up from their masks." },
+      { "name": "page-curtain", "value": "500ms", "purpose": "Route change." },
+      { "name": "intro", "value": "1700ms, first view per session only", "purpose": "Monogram intro; skipped under reduced motion." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action on light surfaces.",
+      "html": "<button class=\"ds-btn-primary\">Request a Quote</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; min-height: 48px; padding: 0 32px; background: var(--color-espresso, #2a1d15); color: var(--color-ivory, #f6f1e9); border: 0; border-radius: 0; font: 600 0.75rem/1 Manrope, system-ui, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; transition: background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1); cursor: pointer; } .ds-btn-primary:hover { background: var(--color-cognac, #91552b); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-cognac, #91552b); outline-offset: 3px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action on light surfaces.",
+      "html": "<button class=\"ds-btn-outline\">Explore Collections</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; min-height: 48px; padding: 0 32px; background: transparent; color: var(--color-espresso, #2a1d15); border: 1px solid rgb(42 29 21 / 0.3); border-radius: 0; font: 600 0.75rem/1 Manrope, system-ui, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; transition: background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1), color 0.5s cubic-bezier(0.22, 1, 0.36, 1); cursor: pointer; } .ds-btn-outline:hover { background: var(--color-espresso, #2a1d15); color: var(--color-ivory, #f6f1e9); } .ds-btn-outline:focus-visible { outline: 2px solid var(--color-cognac, #91552b); outline-offset: 3px; }"
+    },
+    {
+      "name": "Light Button",
+      "kind": "button",
+      "refersTo": "button-light",
+      "description": "Main action on night surfaces and over photographs.",
+      "html": "<div class=\"ds-night\"><button class=\"ds-btn-light\">View Collections</button></div>",
+      "css": ".ds-night { background: var(--color-night, #17110d); padding: 32px; } .ds-btn-light { display: inline-flex; align-items: center; min-height: 56px; padding: 0 40px; background: var(--color-ivory, #f6f1e9); color: var(--color-espresso, #2a1d15); border: 0; border-radius: 0; font: 600 0.75rem/1 Manrope, system-ui, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; transition: background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1); cursor: pointer; } .ds-btn-light:hover { background: var(--color-tan, #c08a5b); color: var(--color-night, #17110d); } .ds-btn-light:focus-visible { outline: 2px solid var(--color-tan, #c08a5b); outline-offset: 3px; }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "Catalogue category filter with a count; the selected one is filled.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">All (24)</button><button class=\"ds-chip\" aria-pressed=\"false\">Bags (6)</button></div>",
+      "css": ".ds-chips { display: flex; gap: 4px; } .ds-chip { min-height: 44px; padding: 0 20px; background: transparent; color: var(--color-espresso, #2a1d15); border: 0; border-radius: 0; font: 600 0.75rem/1 Manrope, system-ui, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; transition: color 0.3s, background-color 0.3s; cursor: pointer; } .ds-chip:hover { color: var(--color-cognac, #91552b); } .ds-chip[aria-pressed=\"true\"] { background: var(--color-espresso, #2a1d15); color: var(--color-ivory, #f6f1e9); } .ds-chip:focus-visible { outline: 2px solid var(--color-cognac, #91552b); outline-offset: 3px; }"
+    },
+    {
+      "name": "Underline Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Enquiry form field: label above, underline only.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Company *</span><input class=\"ds-field-input\" placeholder=\"\" /></label>",
+      "css": ".ds-field { display: block; max-width: 360px; } .ds-field-label { font: 600 0.75rem/1.4 Manrope, system-ui, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-espresso-soft, #4a382b); } .ds-field-input { display: block; width: 100%; margin-top: 8px; padding: 12px 0; background: transparent; border: 0; border-bottom: 1px solid rgb(42 29 21 / 0.25); border-radius: 2px; font: 400 1rem/1.5 Manrope, system-ui, sans-serif; color: var(--color-espresso, #2a1d15); transition: border-color 0.3s; } .ds-field-input:focus { outline: none; border-bottom-color: var(--color-cognac, #91552b); }"
+    },
+    {
+      "name": "Navigation Link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Desktop header link with an underline that draws in on hover; the current page keeps it.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link\" aria-current=\"page\" href=\"#\">About</a><a class=\"ds-nav-link\" href=\"#\">Products</a><a class=\"ds-nav-link\" href=\"#\">Clients</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 40px; } .ds-nav-link { padding: 8px 0; color: var(--color-espresso, #2a1d15); text-decoration: none; font: 600 0.75rem/1 Manrope, system-ui, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; background-image: linear-gradient(currentColor, currentColor); background-size: 0% 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size 0.5s cubic-bezier(0.22, 1, 0.36, 1); } .ds-nav-link:hover, .ds-nav-link:focus-visible, .ds-nav-link[aria-current=\"page\"] { background-size: 100% 1px; } .ds-nav-link:focus-visible { outline: 2px solid var(--color-cognac, #91552b); outline-offset: 3px; }"
+    },
+    {
+      "name": "Section Heading",
+      "kind": "custom",
+      "refersTo": "headline",
+      "description": "Light serif heading with one italic line in the accent.",
+      "html": "<h2 class=\"ds-heading\">In the company<br><em>of good brands.</em></h2>",
+      "css": ".ds-heading { margin: 0; font: 300 clamp(2.5rem, 5vw, 4.75rem)/1.05 'Cormorant Garamond', Georgia, serif; letter-spacing: -0.015em; color: var(--color-espresso, #2a1d15); } .ds-heading em { color: var(--color-cognac, #91552b); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Workshop Ledger",
+    "overview": "The site reads like a well-made house book from a leather workshop: wide paper margins, large light serif headings with one italic phrase, small tracked labels, thin gold rules and still photographs of hands, hides and finished goods. It persuades sourcing teams at fashion houses and private-label brands through calm and precision, not spectacle. Density is low: one idea per section, with plenty of space around it.\n\nMotion is slow and quiet. Headings and blocks fade up 14px once as they enter, page titles slide up from a mask, and a short curtain opens each new page. Nothing loops except the client-name marquee, which can be paused. Photographs never move. The ivory/cream background, the italic serif display lines and the logo marquee are the owner's choices and stay.",
+    "keyCharacteristics": [
+      "Ivory paper and night-brown sections in alternation; one accent (cognac on light, tan on dark).",
+      "Cormorant Garamond for display, with one italic line per heading; Manrope for everything else.",
+      "Sharp corners, 1px rules, no shadows, no glass, no gradients except photo scrims.",
+      "Still photography with a single local scrim; no parallax, no zoom beyond 2.5% on hover.",
+      "Every placeholder stays visibly bracketed ([CITY], [CLIENT NAME]) until real content arrives."
+    ],
+    "rules": [
+      { "name": "The One Accent Rule", "body": "A screen uses cognac (on light) or tan (on dark), never both, and only for small elements. Its rarity is the point.", "section": "colors" },
+      { "name": "The Gold Is a Line Rule", "body": "Gold appears as a 1px rule, a dot or a stroke. It is never a background or a text colour.", "section": "colors" },
+      { "name": "The One Italic Line Rule", "body": "Each heading has exactly one italic line (usually the last), in cognac on light or tan on dark. Never italicise body copy for emphasis.", "section": "typography" },
+      { "name": "The Measure Rule", "body": "Paragraphs stay under 72ch and leads under 60ch; headings balance their lines (text-wrap: balance) and paragraphs avoid orphans (text-wrap: pretty).", "section": "typography" },
+      { "name": "The Flat Paper Rule", "body": "Surfaces never float. If something needs separating, use a 1px rule or a change of section tone.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep one accent per screen: cognac (#91552b) on light, tan (#c08a5b) on dark.",
+      "Do give every heading exactly one italic line and keep the rest upright.",
+      "Do use .container-luxe and .section-y for every section, and a 4rem/5rem gap from intro to content.",
+      "Do keep touch targets at least 44px, focus rings visible (2px, offset 3px), and motion to opacity and short transforms.",
+      "Do keep placeholders bracketed and visible ([CITY], [CLIENT NAME]) until the owner replaces them.",
+      "Do honour reduced motion: no travel, no marquee, no intro, no curtain; colour changes stay."
+    ],
+    "donts": [
+      "Don't add shadows, glass blur, rounded corners or gradient fills.",
+      "Don't put grain, overlays or text effects over photographs; one scrim behind text is the limit.",
+      "Don't move photographs (no parallax, no hover zoom beyond 1.025, no image swaps on hover).",
+      "Don't add decorative numbering (01–06) unless the sequence carries meaning, as the six process steps do.",
+      "Don't use stock photos showing third-party brand names or logos.",
+      "Don't add kicker labels above headings; the heading stands alone."
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+# Files Vercel does not need for the build (keeps local tools and secrets off the server)
+node_modules
+.next
+.git
+.claude
+.impeccable
+.env*
+!.env.example
+screenshots
+*.tsbuildinfo
+next-env.d.ts
+skills-lock.json

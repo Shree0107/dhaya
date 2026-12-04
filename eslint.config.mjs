@@ -18,6 +18,7 @@ const eslintConfig = [
       "out/**",
       "build/**",
       "next-env.d.ts",
+      ".claude/**", // tooling (Impeccable skill scripts), not site code
     ],
   },
 ];
